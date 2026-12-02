@@ -40,8 +40,8 @@
   function desc(id, out) { out = out || []; (KIDS[id] || []).forEach(function (c) { out.push(c); desc(c, out); }); return out; }
 
   Promise.all([
-    fetch('legal-tree.json', { cache: 'no-cache' }).then(ok),
-    fetch('evidence-links.json', { cache: 'no-cache' }).then(ok)
+    fetch('https://raw.githubusercontent.com/unclehowell/cedwyn-mr-wolf/main/legal-tree.json', { cache: 'no-cache' }).then(ok),
+    fetch('https://raw.githubusercontent.com/unclehowell/cedwyn-mr-wolf/main/evidence-links.json', { cache: 'no-cache' }).then(ok)
   ]).then(function (r) {
     T = r[0]; LK = r[1];
     T.nodes.forEach(function (n) { n.authority = (n.authority || []).map(function (k) { return typeof k === 'string' ? T.authorities[k] : k; }).filter(Boolean); NODES[n.id] = n; KIDS[n.id] = []; LEAVES[n.id] = []; });
