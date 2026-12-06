@@ -2,7 +2,7 @@
 
 ## [4.2.0] - 2026-12-06
 ### Updated
-- Refreshed the evidence board from the current research record: added separate 1990–94 archaeology and 1986–88 archive-gap leads, with no score uplift and explicit limits on what post-1987 records can prove.
+- Refreshed the evidence board from the current research record: added 1982–94 archaeology and 1986–88 archive-gap leads, including the unheld 1982 GGAT warning, the held-but-untranscribed 1990 assessment, the 1994 excavation and the separate Roman-villa / 1983 fire context. No score uplift; limits on what the records can prove are explicit.
 - Added the 29 September 2026 RCAHMW reply, the 1994 excavation and Cotswold letter catalogue references, and the 1990 evaluation retrieval lead.
 - Expanded the 1939 signature lead with the separate grazing-let explanation and unresolved witness identity/attestation; expanded the 1974 licence chronology to distinguish the 1949 tenancy to Frederick from Mary's later 1959/1965 offers.
 - Added the Mountjoy / Western Ground Rents Companies House findings to the pending catalogue work; no un-catalogued correspondence is scored as held evidence.
