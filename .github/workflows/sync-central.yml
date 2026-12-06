@@ -7,13 +7,21 @@ name: sync-central
 # skips instead of failing.
 # - Sion's Tab agent
 on:
+  push:
+    branches: [mr-wolf]
+    paths:
+      - '**/*.html'
+      - '**/*.js'
+      - 'data/mw-*.json'
+      - 'tools/sync_central.py'
+      - '.github/workflows/sync-central.yml'
   schedule:
     - cron: '5 1-23/6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: sync-central
+  group: sync-central-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   sync:
@@ -21,7 +29,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, fetch-depth: 1 }
+        with: { ref: ${{ github.ref }}, fetch-depth: 1 }
       - name: Pull the fields this webapp needs from the central catalogue
         run: |
           if [ ! -f tools/sync_central.py ]; then echo "tools/sync_central.py not present (mirror mode?); skipping"; exit 0; fi
@@ -32,5 +40,5 @@ jobs:
           git add data/central.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git -c user.name="cedwyn-central-sync" -c user.email="actions@users.noreply.github.com" commit -q -m "data/central.json: sync from the central catalogue"
-          for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull -q --rebase origin main || exit 1; sleep 5; done
+          for i in 1 2 3; do git push origin HEAD:${GITHUB_REF_NAME} && exit 0; git pull -q --rebase origin main || exit 1; sleep 5; done
           exit 1
