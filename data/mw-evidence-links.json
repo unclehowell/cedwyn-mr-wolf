@@ -1,7 +1,7 @@
 {
   "schema": "cedwyn_mr_wolf_evidence_links/v1",
-  "version": "4.1.0",
-  "updated": "2026-11-17",
+  "version": "4.2.0",
+  "updated": "2026-12-06",
   "note": "One row per relationship between a legal node and a record. A record can sit on several nodes with a different relevance and strength on each. Strength is assessed against that node's requirement only.",
   "relations": {
     "supports": "Supports",
