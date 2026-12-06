@@ -472,14 +472,19 @@
     return data;
   }
   function catalogueFallback(id, error) {
-    var meta = CENTRAL[id];
-    if (!meta) return Promise.reject(error);
+    var meta = CENTRAL[id] || {
+      id: id, kind: /^FA-/i.test(id) ? 'forensic_assessment' : 'evidence',
+      title: id, status: 'Not in bundled index', page: null
+    };
+    var note = CENTRAL[id]
+      ? 'Full catalogue detail is temporarily unavailable from the live service. This is the locally bundled catalogue index; use the catalogue link to retry the complete record when the service is available.'
+      : 'This record ID is attached to the tree but is absent from the bundled catalogue index. No title, date, status or contents are inferred here. Use the catalogue link to retry the full record when the service is available.';
     return Promise.resolve({
       kind: 'catalogue',
       item: {
         id: meta.id, kind: meta.kind, title: meta.title,
         date_display: meta.date_display, status: meta.status, page: meta.page,
-        summary: 'Full catalogue detail is temporarily unavailable from the live service. This is the locally bundled catalogue index; use the catalogue link to retry the complete record when the service is available.'
+        summary: note
       },
       links: [], cached: true
     });
