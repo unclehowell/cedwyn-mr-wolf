@@ -1248,6 +1248,34 @@
       "relation": "neutral",
       "strength": "orange",
       "reason": "The catalogue entry points to the 1990 evaluation and 1994 excavation but has no description or transcript. It is a retrieval lead only."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0058",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The catalogue identifies a 1 October 1982 GGAT warning about archaeological sensitivity at Great House Farm, but the original, scan and transcript are not held. Its addressee, distribution and content are unverified."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0126",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The 1990 GGAT assessment is catalogued as a primary document held, but the scan is not attached to the catalogue entry and no transcript is available. It post-dates the 1987 judgment."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0054",
+      "relation": "neutral",
+      "strength": "orange",
+      "reason": "The April 1980 correspondence concerns Llandough Roman-villa finds; original archive/reference and source context are unverified. It must not be conflated with Great House Farm."
+    },
+    {
+      "node": "G1",
+      "record": "EV-0068",
+      "relation": "neutral",
+      "strength": "green",
+      "reason": "The 1983 newspaper report records a warehouse fire affecting GGAT finds. The associated research identifies the finds as from the separate Llandough Roman-villa excavation, not Great House Farm."
     }
   ]
 }
