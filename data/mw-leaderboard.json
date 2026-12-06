@@ -1183,7 +1183,7 @@
     },
     {
       "id": "MW-21",
-      "title": "1990–94 archaeology: prior evidence at Great House Farm and the later cemetery excavation",
+      "title": "1982–94 archaeology: warning, assessment and later cemetery",
       "era": "post",
       "score": 0,
       "limbs": {
@@ -1200,16 +1200,32 @@
       },
       "facts": [
         {
-          "t": "The owner's 1 December 2026 source summary reports that the 1990 GGAT evaluation found disarticulated human bone near the churchyard wall and assessed the area as having medium-to-high archaeological potential. RCAHMW's reply identifies Archive 6048941 as included in the 1990 assessment (Archive 6524751); the assessment itself still needs direct page-by-page review in this app.",
+          "t": "EV-0058 identifies a 1 October 1982 GGAT letter or note warning of archaeological sensitivity at Great House Farm. It is a placeholder: the original, scan and transcript are not held; the catalogue says a copy was served on Cadw on 17 September 2026. Its addressee, distribution and exact contents remain unverified.",
+          "rec": "EV-0058"
+        },
+        {
+          "t": "EV-0126 identifies the August 1990 GGAT archaeological assessment for Great House Farm as a primary document held (a 16-page scan was supplied but is not attached to the catalogue entry; no transcript is added). Its NMR reference is 6524751.",
+          "rec": "EV-0126"
+        },
+        {
+          "t": "RCAHMW's 29 September 2026 reply identifies Archive 6048941 as included in the 1990 GGAT assessment and provides the NMR archive context. This is a later archive response, not a substitute for reading the assessment itself.",
           "rec": "EV-1539"
         },
         {
-          "t": "The catalogue identifies the 1994 excavation north of St Dochdwy's, HER GGAT02272s / event GGATE003875, the 2005 Holbrook & Thomas publication and Museum accession records. The catalogue explicitly says the full report text has not been read.",
+          "t": "The catalogue identifies the 1994 excavation north of St Dochdwy's, HER GGAT02272s / event GGATE003875, the 2005 Holbrook & Thomas publication and Museum accession records. The full report text has not yet been read.",
           "rec": "EV-0293"
         },
         {
-          "t": "A held Cotswold Archaeological Trust letter dated 4 May 1994 is catalogued as correspondence to the National Museum about the Llandough cemetery. Its transcript has not yet been added and the document was identified from its first two pages with medium confidence.",
+          "t": "A held Cotswold Archaeological Trust letter dated 4 May 1994 is catalogued as correspondence to the National Museum about the Llandough cemetery. Its transcript is not yet added and the document was identified from its first two pages with medium confidence.",
           "rec": "EV-0134"
+        },
+        {
+          "t": "EV-0054 is a held copy of April 1980 GGAT / Wales & West Housing Association correspondence about Llandough Roman-villa finds. Its original archive/reference and source context are unverified; it is not evidence that the Roman-villa site was Great House Farm.",
+          "rec": "EV-0054"
+        },
+        {
+          "t": "EV-0068 is a held 18 March 1983 South Wales Echo report about a warehouse fire affecting Glamorgan-Gwent Archaeological Trust finds. The associated research record identifies these as finds from the separate 1978–79 Llandough Roman-villa excavation, not Great House Farm.",
+          "rec": "EV-0068"
         },
         {
           "t": "EV-0899 is a catalogue navigation record for the 1990 GGAT evaluation and 1994 excavation, but its description and transcript are blank; it is a retrieval lead, not independent confirmation.",
@@ -1218,11 +1234,15 @@
       ],
       "pending": [
         {
-          "t": "Obtain and read the complete 1990 GGAT assessment (NMR Archive 6048941 / 6524751), recording exact pages and wording for human bone, archaeological potential and recommended action.",
-          "rec": "EV-1539"
+          "t": "Obtain the original 1 October 1982 GGAT warning (EV-0058) from Heneb; establish author, addressee, exact wording, attachments, distribution and whether BP, Bute, Cadw or the Council received it before the 1986–87 proceedings.",
+          "rec": "EV-0058"
         },
         {
-          "t": "Obtain and read the complete 27 July 1992 GGAT letter to the Council. The surviving copy is reported incomplete; verify its exact wording, recipient and receipt, then catalogue it separately.",
+          "t": "Read the complete 1990 GGAT assessment (EV-0126 / NMR 6524751) page by page. Verify the reported references to disarticulated bone, archaeological potential and recommended action; link exact pages and wording.",
+          "rec": "EV-0126"
+        },
+        {
+          "t": "Obtain and read the complete 27 July 1992 GGAT letter to the Council. The surviving copy is reported incomplete; verify exact wording, recipient and receipt, then catalogue it separately.",
           "rec": null
         },
         {
@@ -1235,7 +1255,7 @@
         },
         {
           "t": "Keep the separate 1978–79 Llandough Farm Roman-villa excavation (GGAT00768s / GGATE001109, ST 168 732) distinct from Great House Farm (GGAT02038s / GGAT02272s, around ST 168 733). Its possible Iron Age roundhouse, Roman villa and later burials are wider-area context, not proof of the Great House Farm findspot.",
-          "rec": null
+          "rec": "EV-0054"
         },
         {
           "t": "Keep the separate 1979 excavation on land formerly part of Great House Farm (Museum accession 82.44H / Owen-John 1988) distinct from the 1978–79 Llandough Farm Roman-villa excavation and from the 1994 cemetery.",
@@ -1243,13 +1263,21 @@
         }
       ],
       "why": {
-        "a": "No discrepancy in a document or statement is established by these later archaeological records.",
-        "b": "These records post-date the 1987 judgment and do not establish that it was obtained by fraud.",
-        "c": "They may inform what was recorded before the 1994 excavation and later development, but do not show what BP or the court knew in 1986–87.",
-        "d": "The 1994 catalogue records are identified; the 1990 assessment, incomplete 1992 letter and full Cotswold report still require direct source review."
+        "a": "No discrepancy in a document or statement is established by these archaeological records.",
+        "b": "The 1 October 1982 warning could pre-date the 1987 judgment, but its original is not held and no receipt by BP or the court is established. The 1990 and 1994 records post-date the judgment.",
+        "c": "A pre-trial document linking BP to the farmhouse archaeology, or showing what the court was told, has not been established. The later burial count cannot itself prove earlier knowledge.",
+        "d": "EV-0058 is a placeholder; EV-0126 is held but not attached or transcribed; the 1992 letter is incomplete; and the 1994 Cotswold letter/report need full review."
       },
-      "status": "Later archaeology records identified; the 1990 report and 1992 letter require direct review; not a 1987 fraud ground",
+      "status": "1982 warning placeholder; 1990 assessment held but not transcribed; 1994 records identified; BP/court knowledge not established",
       "records": [
+        {
+          "id": "EV-0058",
+          "href": "/catalogue/?id=EV-0058"
+        },
+        {
+          "id": "EV-0126",
+          "href": "/catalogue/?id=EV-0126"
+        },
         {
           "id": "EV-1539",
           "href": "/catalogue/?id=EV-1539"
@@ -1261,6 +1289,14 @@
         {
           "id": "EV-0134",
           "href": "/catalogue/?id=EV-0134"
+        },
+        {
+          "id": "EV-0054",
+          "href": "/catalogue/?id=EV-0054"
+        },
+        {
+          "id": "EV-0068",
+          "href": "/catalogue/?id=EV-0068"
         },
         {
           "id": "EV-0899",
