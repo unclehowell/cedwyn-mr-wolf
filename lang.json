@@ -1,6 +1,6 @@
 {
  "site": "mr-wolf",
- "version": "4.2.1",
+ "version": "4.2.2",
  "updated": "2026-12-31",
  "note": "Interface strings only. Leaderboard text stays in English, the authoritative record; Welsh and Spanish translation pending. Refreshed for 4.2.1: removed labels that no longer appear in the interface and added the view toggle labels.",
  "strings": {
