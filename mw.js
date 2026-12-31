@@ -1,4 +1,4 @@
-/* Mr Wolf v4.2.1 · gauge dashboard, built in the browser from leaderboard.json, routes.json and data/central.json.
+/* Mr Wolf v4.2.2 · gauge dashboard, built in the browser from leaderboard.json, routes.json and data/central.json.
    New scores appear on the next page load with no page edit. Evidence only: every statement cites a catalogue record. Not a finding of any court. — Claude agent */
 (function () {
   'use strict';
@@ -6,6 +6,9 @@
   var SHORT = { a: 'Discrepancy', b: 'Cause', c: 'New', d: 'Quality' };
   var app = document.getElementById('mw-app'), dlgs = document.getElementById('mw-dlg');
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  /* Estate links must be absolute so they also work on the standalone preview. */
+  var SITE = 'https://bucklerfamily.estate';
+  function abs(u) { return u && u.charAt(0) === '/' && u.charAt(1) !== '/' ? SITE + u : u; }
   /* Literal fetch calls on purpose: the estate build (tools/dbserve.py FETCHLIT) keeps files fetched by a literal URL as plain files. */
   var ok = function (r) { if (!r.ok) throw new Error(r.url + ' ' + r.status); return r.json(); };
 
@@ -40,13 +43,13 @@
     }
     dlg.innerHTML = '<div class="m-in"><button type="button" class="m-x" data-close aria-label="Close">×</button>' +
       (m.sub ? '<p class="m-sub">' + m.sub + '</p>' : '') + '<h2 id="mw-dh">' + m.title + '</h2>' + m.body + '</div>';
-    if (!dlg.open) { last = document.activeElement; dlg.showModal(); }
+    if (!dlg.showModal) dlg.setAttribute('open', ''); else if (!dlg.open) { last = document.activeElement; dlg.showModal(); }
     dlg.scrollTop = 0;
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-open]');
     if (t) { e.preventDefault(); open(t.getAttribute('data-open')); return; }
-    if (e.target.closest('[data-close]') || e.target === dlg) dlg && dlg.close();
+    if (e.target.closest('[data-close]') || e.target === dlg) dlg && (dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   });
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-open]')) { e.preventDefault(); open(e.target.getAttribute('data-open')); }
@@ -61,7 +64,7 @@
     var TRIAGE = L.threshold, MAX = L.max, LIMBS = L.rubric.limbs, ROUTES = RT.routes;
     var rows = L.rows.slice().sort(function (a, b) { return a.rank - b.rank; });
     var HREF = {};
-    rows.forEach(function (r) { r.routes = RT.tags[r.id] || []; r.records.forEach(function (rc) { HREF[rc.id] = rc.href; }); });
+    rows.forEach(function (r) { r.routes = RT.tags[r.id] || []; r.records.forEach(function (rc) { HREF[rc.id] = abs(rc.href); }); });
     var best = rows[0], triageGap = TRIAGE - best.score;
     var shown = rows.filter(function (r) { return r.limbs.a > 0; });
     var all4 = rows.filter(function (r) { return Math.min(r.limbs.a, r.limbs.b, r.limbs.c, r.limbs.d) > 0; });
@@ -112,7 +115,7 @@
       }).join('');
       var recs = '<ul class="m-recs">' + r.records.map(function (rc) {
         var c = C[rc.id] || {};
-        return '<li><a href="' + E(rc.href) + '"><b>' + E(rc.id) + '</b>' + (c.date_display ? ' · ' + E(c.date_display) : '') + (c.title ? ' · ' + E(c.title) : '') + (c.status ? ' · <i>' + E(c.status) + '</i>' : '') + '</a></li>';
+        return '<li><a href="' + E(abs(rc.href)) + '"><b>' + E(rc.id) + '</b>' + (c.date_display ? ' · ' + E(c.date_display) : '') + (c.title ? ' · ' + E(c.title) : '') + (c.status ? ' · <i>' + E(c.status) + '</i>' : '') + '</a></li>';
       }).join('') + '</ul>';
       var routes = ROUTES.filter(function (rt) { return r.routes.indexOf(rt.key) > -1; }).map(function (rt) { return rt.label; }).join(' · ');
       dialog('L-' + r.id, E(r.title),
@@ -129,7 +132,7 @@
     dialog('I-how', 'How the score works',
       '<p>' + E(L.evidence_note) + '</p><p>Four limbs, 0–50 each, add up to ' + MAX + '.</p><ol>' + LIMBS.map(function (lb) { return '<li>' + E(lb.label) + ' (0–' + lb.max + ')</li>'; }).join('') +
       '</ol><p class="m-note">' + E(L.rubric.mapping) + ' ' + E(L.rubric.threshold_note) + '</p>' + law + '<p class="m-note">' + E(RT.note) + '</p>' +
-      '<p class="m-note">' + E(L.quarantine_note) + ' <a href="/kissed-frogs/">Kissed frogs</a> · <a href="data/mw-leaderboard.json">leaderboard.json</a> v' + E(L.version) + '</p>');
+      '<p class="m-note">' + E(L.quarantine_note) + ' <a href="https://bucklerfamily.estate/kissed-frogs/">Kissed frogs</a> · <a href="data/mw-leaderboard.json">leaderboard.json</a> v' + E(L.version) + '</p>');
 
     app.innerHTML =
       '<section class="hero"><button type="button" class="hero-g" data-open="I-hero">' + arc(best.score, MAX, TRIAGE, 'l') +
@@ -140,6 +143,7 @@
       '<section id="leaderboard"><h2 class="sec">Leaderboard <span>· evidence held only</span></h2>' +
       '<table class="lb"><thead><tr><th>#</th><th>Lead</th><th>Score</th></tr></thead><tbody id="mw-lb">' + trs + '</tbody></table></section>';
     var upd = document.getElementById('mw-upd'); if (upd) upd.textContent = L.updated;
+    if (typeof window.mwAfterRender === 'function') window.mwAfterRender();
     var h = location.hash.slice(1).toUpperCase(); if (/^MW-\d+$/.test(h)) open('L-' + h);
   }).catch(function (err) {
     app.innerHTML = '<p class="frame">The leaderboard could not load. <a href="data/mw-leaderboard.json">leaderboard.json</a></p>';
