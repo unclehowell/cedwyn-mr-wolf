@@ -43,13 +43,13 @@
     }
     dlg.innerHTML = '<div class="m-in"><button type="button" class="m-x" data-close aria-label="Close">×</button>' +
       (m.sub ? '<p class="m-sub">' + m.sub + '</p>' : '') + '<h2 id="mw-dh">' + m.title + '</h2>' + m.body + '</div>';
-    if (!dlg.showModal) dlg.setAttribute('open', ''); else if (!dlg.open) { last = document.activeElement; dlg.showModal(); }
+    if (!dlg.open) { last = document.activeElement; dlg.showModal(); }
     dlg.scrollTop = 0;
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-open]');
     if (t) { e.preventDefault(); open(t.getAttribute('data-open')); return; }
-    if (e.target.closest('[data-close]') || e.target === dlg) dlg && (dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+    if (e.target.closest('[data-close]') || e.target === dlg) dlg && dlg.close();
   });
   document.addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-open]')) { e.preventDefault(); open(e.target.getAttribute('data-open')); }
@@ -143,7 +143,6 @@
       '<section id="leaderboard"><h2 class="sec">Leaderboard <span>· evidence held only</span></h2>' +
       '<table class="lb"><thead><tr><th>#</th><th>Lead</th><th>Score</th></tr></thead><tbody id="mw-lb">' + trs + '</tbody></table></section>';
     var upd = document.getElementById('mw-upd'); if (upd) upd.textContent = L.updated;
-    if (typeof window.mwAfterRender === 'function') window.mwAfterRender();
     var h = location.hash.slice(1).toUpperCase(); if (/^MW-\d+$/.test(h)) open('L-' + h);
   }).catch(function (err) {
     app.innerHTML = '<p class="frame">The leaderboard could not load. <a href="data/mw-leaderboard.json">leaderboard.json</a></p>';

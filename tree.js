@@ -1,4 +1,4 @@
-/* Mr Wolf v4.0.1 · Legal Threshold Tree. The law is the tree (legal-tree.json); the evidence is the foliage (evidence-links.json).
+/* Mr Wolf v4.2.2 · Legal Threshold Tree. The law is the tree (legal-tree.json); the evidence is the foliage (evidence-links.json).
    Leaf content is read at open time from each record's own source: the central catalogue (/api/catalogue/{id}),
    That Old Chestnut (its _db/view.json), Dartboard (its foi-tracker.csv) or the research mirror. No second evidence database. */
 (function () {
@@ -460,6 +460,7 @@
   /* The estate runtime rewrites root-relative fetch() paths into the current app (/api/x becomes /mr-wolf/api/x).
      Absolute same-origin URLs pass through unchanged, so source URLs are made absolute here. */
   function abs(u) { return u.charAt(0) === '/' && u.charAt(1) !== '/' ? location.origin + u : u; }
+  function siteUrl(u) { return u.charAt(0) === '/' && u.charAt(1) !== '/' ? 'https://bucklerfamily.estate' + u : u; }
   function readStoredRecord(id) {
     try {
       var raw = localStorage.getItem('mw-record:' + id), saved = raw && JSON.parse(raw);
@@ -529,9 +530,9 @@
   }
   function appUrl(l, d) {
     var S = LK.sources[l.source];
-    if (l.source === 'catalogue' && d && d.item && d.item.kind === 'forensic_assessment' && d.item.data && d.item.data.public_url) return d.item.data.public_url.replace(/^https:\/\/bucklerfamily\.estate/, '');
-    if (l.source === 'mirror') return S.app.replace('{slug}', l.record.replace(/^RM:/, ''));
-    return S.app.replace('{id}', encodeURIComponent(l.record));
+    if (l.source === 'catalogue' && d && d.item && d.item.kind === 'forensic_assessment' && d.item.data && d.item.data.public_url) return siteUrl(d.item.data.public_url);
+    if (l.source === 'mirror') return siteUrl(S.app.replace('{slug}', l.record.replace(/^RM:/, '')));
+    return siteUrl(S.app.replace('{id}', encodeURIComponent(l.record)));
   }
   function fieldRows(o, skip) {
     return Object.keys(o).filter(function (k) { return o[k] !== null && o[k] !== '' && typeof o[k] !== 'object' && !(skip || []).includes(k); })
