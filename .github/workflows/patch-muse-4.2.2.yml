@@ -1,0 +1,70 @@
+name: patch-muse-4.2.2
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-muse-4.2.2.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/muse-preview-defects
+          fetch-depth: 0
+      - name: Restore tree.css from mr-wolf and apply the small CSS additions
+        run: |
+          python3 - <<'EOF'
+          import subprocess, pathlib
+          base = subprocess.check_output(['git','show','origin/mr-wolf:tree.css']).decode('utf-8')
+          s = base.replace('/* Mr Wolf v4.1.0 · Legal Threshold Tree', '/* Mr Wolf v4.2.2 · Legal Threshold Tree', 1)
+          old = '.pp-sources{font-size:11px!important;color:var(--mute);margin:0!important}\n'
+          new = old + '.pp-theory{font-size:11px;line-height:1.4;color:var(--ink);margin:0 9px 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fbf4e6}\n.pp-parcels{font-size:11px;line-height:1.4;color:var(--ink);margin:0 9px 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fffdf8}\n.pp-theory a,.pp-parcels a{font-weight:600;text-decoration:underline}\n'
+          assert old in s and s.count(old) == 1
+          s = s.replace(old, new, 1)
+          pathlib.Path('tree.css').write_text(s, encoding='utf-8')
+          print('tree.css bytes', len(s.encode()))
+          EOF
+      - name: Clean mw.js extras
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+          p = pathlib.Path('mw.js'); s = p.read_text(encoding='utf-8')
+          a = "    if (!dlg.showModal) dlg.setAttribute('open', ''); else if (!dlg.open) { last = document.activeElement; dlg.showModal(); }"
+          b = "    if (!dlg.open) { last = document.activeElement; dlg.showModal(); }"
+          c = "    if (e.target.closest('[data-close]') || e.target === dlg) dlg && (dlg.close ? dlg.close() : dlg.removeAttribute('open'));"
+          d = "    if (e.target.closest('[data-close]') || e.target === dlg) dlg && dlg.close();"
+          e = "    if (typeof window.mwAfterRender === 'function') window.mwAfterRender();\n"
+          assert a in s and c in s and e in s
+          s = s.replace(a, b, 1).replace(c, d, 1).replace(e, '', 1)
+          p.write_text(s, encoding='utf-8')
+          EOF
+      - name: Make tree.js catalogue links absolute
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re
+          p = pathlib.Path('tree.js'); s = p.read_text(encoding='utf-8')
+          head = '/* Mr Wolf v4.0.1 · Legal Threshold Tree.'
+          assert head in s, 'tree.js header not found'
+          s = s.replace(head, '/* Mr Wolf v4.2.2 · Legal Threshold Tree.', 1)
+          absline = "  function abs(u) { return u.charAt(0) === '/' && u.charAt(1) !== '/' ? location.origin + u : u; }\n"
+          assert absline in s, 'abs line not found'
+          helper = "  function siteUrl(u) { return u.charAt(0) === '/' && u.charAt(1) !== '/' ? 'https://bucklerfamily.estate' + u : u; }\n"
+          if 'function siteUrl' not in s:
+              s = s.replace(absline, absline + helper, 1)
+          old = "    if (l.source === 'catalogue' && d && d.item && d.item.kind === 'forensic_assessment' && d.item.data && d.item.data.public_url) return d.item.data.public_url.replace(/^https:\\/\\/bucklerfamily\\.estate/, '');\n    if (l.source === 'mirror') return S.app.replace('{slug}', l.record.replace(/^RM:/, ''));\n    return S.app.replace('{id}', encodeURIComponent(l.record));"
+          new = "    if (l.source === 'catalogue' && d && d.item && d.item.kind === 'forensic_assessment' && d.item.data && d.item.data.public_url) return siteUrl(d.item.data.public_url);\n    if (l.source === 'mirror') return siteUrl(S.app.replace('{slug}', l.record.replace(/^RM:/, '')));\n    return siteUrl(S.app.replace('{id}', encodeURIComponent(l.record)));"
+          assert old in s, 'appUrl block not found'
+          s = s.replace(old, new, 1)
+          p.write_text(s, encoding='utf-8')
+          print('tree.js bytes', len(s.encode()))
+          EOF
+      - name: Commit when changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tree.css mw.js tree.js
+          if git diff --cached --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'Mr Wolf 4.2.2: restore tree.css, absolute links in tree/mw scripts'
+          git push origin HEAD:fix/muse-preview-defects
