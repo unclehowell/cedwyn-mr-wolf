@@ -32,3 +32,7 @@ Cloudflare Pages project `cedwyn-mr-wolf` builds every branch and pull request: 
 https://github.com/unclehowell/cedwyn/commits/section/mr-wolf
 
 Never force-push; never delete the old branch.
+
+## Change SOP and rollback
+
+Changes go through one pull request into `mr-wolf`. Update an open pull request; do not open a parallel pull request or a second preview. Show the Cloudflare preview to the owner before deploy. `CHANGELOG.md`, `README.md` and `agent.md` travel in the same pull request. Merge only when no HOLD item is open; auto-merge waits for 4 hours idle, and any activity resets the wait. After merge, release the next patch version (`+0.0.1`); 4.2.2 is the staged version. See `agent.md` for the full SOP and the rollback steps.
