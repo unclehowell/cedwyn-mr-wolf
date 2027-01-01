@@ -1,4 +1,4 @@
-/* Mr Wolf v4.1.0 · Legal Threshold Tree, proof-position panel and view toggle */
+/* Mr Wolf v4.2.2 · Legal Threshold Tree, proof-position panel and view toggle */
 .mw-toggle{display:inline-flex;margin:10px 0 0;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px}
 .mw-toggle button{border:0;background:none;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute)}
 .mw-toggle button[aria-pressed="true"]{background:var(--acc);color:#fff}
@@ -95,6 +95,9 @@ body[data-view="tree"] .top{max-width:880px;margin:0 auto}
 .pp-card p{font-size:12px;line-height:1.4;margin:0 0 6px}
 .pp-card .pp-gap{color:var(--ink);padding-top:5px;border-top:1px solid var(--line)}
 .pp-sources{font-size:11px!important;color:var(--mute);margin:0!important}
+.pp-theory{font-size:11px;line-height:1.4;color:var(--ink);margin:0 9px 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fbf4e6}
+.pp-parcels{font-size:11px;line-height:1.4;color:var(--ink);margin:0 9px 8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fffdf8}
+.pp-theory a,.pp-parcels a{font-weight:600;text-decoration:underline}
 .pp-sources a{font-weight:600;text-decoration:underline}
 .pp-caveat{font-size:10px;line-height:1.35;color:var(--mute);margin:0;padding:0 10px 9px}
 @media(max-width:760px){.pp-grid{grid-template-columns:1fr}.pp-card{padding:9px 10px}.pp-details>summary{align-items:flex-start}.pp-details>summary span{flex:1 1 100%}}
