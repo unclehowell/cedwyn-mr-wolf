@@ -1,39 +1,27 @@
-# Mr Wolf — agent SOP and rollback
+# Mr Wolf — app facts and rollback
 
-Applies to `unclehowell/cedwyn-mr-wolf`, production branch `mr-wolf`. Rigid SOP; bypass only on the owner's express instruction. Current staged version: 4.2.2 (draft PR #31).
+Applies to `unclehowell/cedwyn-mr-wolf`. Current staged version: 4.2.2 (draft PR #31). Production is 4.2.1 (`af63ab1`).
 
-## Rules
+## App facts
 
-1. **PR only.** Make changes on a feature branch and open one pull request into `mr-wolf`. Never push directly to `mr-wolf`.
-2. **Update the pending PR.** If a draft or open PR already covers the work, add commits to it. Do not open a parallel PR and do not trigger a second preview for the same change.
-3. **Preview before deploy.** Cloudflare Pages builds the PR branch. Show the preview URL to the owner before any deploy. Do not claim a URL is live until the page is rendered on the apex and on the mirror.
-4. **Same-PR documents.** `CHANGELOG.md`, `README.md` and `agent.md` must be updated in the same PR as the code change.
-5. **Version.** Stage one patch bump (`+0.0.1`). After merge, release that version with a tag, a GitHub release and the CHANGELOG entry. Do not add another bump unless the scope changes. Do not bump again for review fixes inside the same PR.
-6. **Squash merge.** Keep `mr-wolf` history to one commit per PR. Record the squash note in the PR.
-7. **Auto-merge.** Allowed only after 4 hours idle on the PR. Any activity (commit, comment, review, label change) resets the 4-hour clock. Auto-merge must never run while any HOLD item is open.
-8. **HOLD items.** A HOLD item is any uncited factual claim, missing required link, open owner question, failed required check, or unverified preview render. List HOLD items in the PR body and clear each one before merge.
-9. **Rollback in the PR.** Every PR states its rollback plan. Use the rollback steps below; never force-push and never rewrite history.
-10. **Evidence wording.** Write "suspected, not alleged". Keep Parcel A and Parcel B separate. Cite a catalogue record for every factual claim and date. Do not publish Proton material. Never use the Tab interface.
-11. **Muse relay.** The Muse Chats API is unpublished and has no endpoint. Use the Muse messenger. When the API is published, adopt it and add a WebMCP manifest in the Muse Chats API space.
+- **Branches:** `mr-wolf` is the production source of truth; `main` is the default branch. Make changes on a feature branch and open one pull request into `mr-wolf`. Never push directly to `mr-wolf`.
+- **Update the open PR:** add commits to the pending PR. Do not open a parallel PR and do not trigger a second preview for the same change.
+- **Same-PR documents:** `CHANGELOG.md`, `README.md` and `agent.md` travel in the same PR as the code change.
+- **Preview:** Cloudflare Pages project `cedwyn-mr-wolf` builds every branch and pull request: https://cedwyn-mr-wolf.pages.dev/. PR #31 alias: https://fix-muse-preview-defects.cedwyn-mr-wolf.pages.dev/. The standalone `.pages.dev` project is preview-only. Show the preview before any deploy.
+- **Publish path:** the live estate build is `unclehowell/bucklerfamily-estate` (migrated from `unclehowell/cedwyn`). `split-repos.json` lists Mr Wolf as `mode: split-repo`, `deploy: repo`; `themes.json` sets `repo_branch: mr-wolf`. The workflow `build-cedwyn` (`.github/workflows/build.yml`, `workflow_dispatch` on `main`) assembles the site, and its `publish` job pushes branch `site`. Cloudflare project `cedwyn` serves branch `site` at the apex `https://bucklerfamily.estate/mr-wolf/`. The build writes `_cedwyn/reports/build.json` (`commit`, `built_at`); the apex and branch `site` `VERSION` show the live version.
+- **Old estate repo:** `unclehowell/cedwyn` `build-cedwyn` runs fail at the Q&A completeness guard (step 22) and do not publish. They are not the live publish path.
+- **Live claim:** claim a URL live only after the apex and the mirror both render it.
+- **Content rules:** write "suspected, not alleged". Keep Parcel A and Parcel B separate. Cite a catalogue record for every factual claim and date. Do not publish Proton material. Never use the Tab interface. No ICO material in Mr Wolf unless the owner approves it explicitly.
+- **Version:** one patch bump (`+0.0.1`) per change set. 4.2.2 is staged; do not bump again for review fixes in the same PR. After merge, release 4.2.2 with a tag, a GitHub release and the CHANGELOG entry.
+- **Merge:** squash merge. Merge only when no HOLD item is open in the PR body. Auto-merge runs only after 4 hours idle; any activity (commit, comment, review, label change) resets the wait. Auto-merge must never run while a HOLD item is open. Bypass only on the owner's express instruction.
+- **Muse relay:** the Muse Chats API is unpublished and has no endpoint. Use the Muse messenger. When the API is published, adopt it and add a WebMCP manifest in the Muse Chats API space.
 
-## Merge checklist
+## Release steps (after merge, HOLD items clear)
 
-- PR diff matches the declared file scope and commit history; no temp workflow files remain.
-- Preview renders on the PR branch: current version in footer, `VERSION`, `lang.json` and `CHANGELOG.md`.
-- Proof-position panel checked: SUSPECTED headings, owner-theory panel, Parcel A/B labels, every listed claim and date carries a link or an explicit qualifier.
-- Tree view, gauge view, a lead modal and a record modal load; no relative catalogue or estate links.
-- `python3 tools/test_tree.py`, `node --check mw.js`, `node --check tree.js` and JSON parse checks pass.
-- HOLD items list is empty and every owner question is answered.
-- `CHANGELOG.md`, `README.md` and `agent.md` are in the PR.
-- Preview shown to the owner. Estate build guard (`build-cedwyn` step 22, Q&A completeness) must pass before any deploy is claimed.
-- No ICO material in Mr Wolf unless the owner approves it explicitly.
-
-## Release steps (after merge)
-
-1. Confirm the squash merge commit on `mr-wolf` and that the staged version (currently 4.2.2) is in `VERSION`, `lang.json`, cache keys and footer.
+1. Confirm the squash merge commit on `mr-wolf` and that 4.2.2 is in `VERSION`, `lang.json`, cache keys and the footer.
 2. Publish release `v4.2.2` with the CHANGELOG section.
-3. Run `build-cedwyn` (`workflow_dispatch` in `unclehowell/cedwyn`) and watch the publish step. A failure at the Q&A guard leaves production on the previous version; report it as a blocker.
-4. Render the apex `https://bucklerfamily.estate/mr-wolf/` and the mirror; claim live only after both render the new version.
+3. Run `build-cedwyn` in `unclehowell/bucklerfamily-estate`: Actions → `build-cedwyn` → Run workflow on `main`. Watch the `publish` job push branch `site`. A skipped publish leaves production on the previous version; report it as a blocker.
+4. Render-check the apex `https://bucklerfamily.estate/mr-wolf/` and the mirror. Claim live only after both render 4.2.2.
 
 ## Rollback
 
@@ -51,8 +39,8 @@ Merge the revert PR after the same preview check (no parallel preview alias; use
 **After deploy:**
 
 1. Revert the merge commit in a new PR as above, with the incident reason in the PR body and CHANGELOG.
-2. Run `build-cedwyn` to rebuild the estate from the reverted `mr-wolf` head.
-3. Render-check the apex and mirror. The previous release (`v4.2.1`, base `af63ab1`) is the fallback state; the standalone preview alias returns to the previous commit when the revert PR merges.
+2. Run `build-cedwyn` in `unclehowell/bucklerfamily-estate` to rebuild branch `site` from the reverted `mr-wolf` head.
+3. Render-check the apex and mirror. The previous release (`v4.2.1`, base `af63ab1`) is the fallback state.
 4. Do not force-push, do not delete branches, do not edit the legacy `section/mr-wolf` branch.
 
 **4.2.2 rollback note:** the 4.2.2 diff changes only `index.html`, `mw.js`, `tree.js`, `tree.css`, `VERSION`, `lang.json`, `CHANGELOG.md`, `README.md` and `agent.md`. It does not change the evidence dataset, scores or legal analysis, so a revert returns the UI and links to v4.2.1 (`af63ab1`) with no data loss.
