@@ -3,10 +3,12 @@
 ## [4.2.2] - 2026-12-31
 ### Changed (preview defects from paired review)
 - Proof-position panel: headings now read SUSPECTED FRAUD and SUSPECTED CONCEALMENT. Added an "Owner case theory — not proved" panel. Suspected, not alleged.
-- Added parcel labels: Parcel A (1974 licence letters, EV-0050); Parcel B (1939 agreement plan, EV-0023, 5.30 acres); WA231076 and WA240304 as separate applications, with the 2 February 1987 amalgamation application (EV-0078).
+- Added parcel labels: Parcel A (1974 licence letters, EV-0050); Parcel B (eastern fields in the 1939 agreement plan, EV-0023); WA231076 and WA240304 as separate first-registration applications (EV-0161), with the WA240304 application dated 23 February 1983 (EV-0066) and the 2 February 1987 amalgamation application (EV-0078). Removed the uncited 5.30-acre figure and the uncited year labels pending a catalogue record for each.
 - Dates in the proof-position panel now carry the year and the record ID (for example 23 March 2026, EV-0147; 29 September 2026, EV-1539).
 - Linked the "BP knew" claim to EV-0080 and EV-0049. Linked the 60/200 lead to the gauge view (MW-01), EV-0023 and the research-mirror comparator, and explained the 0–200 scale. Cited the 1994 records (EV-0293, EV-0134) for the cemetery extent.
+- Linked the 1 October 1982 GGAT warning (EV-0058) and the 1990 assessment (EV-0126). Qualified the 27 July 1992 Council letter as a reported letter with no catalogue record in this app. Added EV-0080 to the caveat sentence on the 1987 judgment.
 - Estate and catalogue links are now absolute (`https://bucklerfamily.estate/...`) so they work on the standalone preview as well as on the live site. `mw.js` and the tree view apply the same rule.
+- Added `agent.md` with the rigid change SOP, merge HOLD rules and rollback steps; `README.md` links to it. `CHANGELOG.md`, `README.md` and `agent.md` travel in this pull request.
 - Bumped version and cache keys to 4.2.2. No change to the evidence dataset, scoring or legal analysis.
 
 ## [4.2.1] - 2026-12-31
